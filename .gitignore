@@ -37,3 +37,7 @@ ChangeLog
 Makefile
 Makefile.in
 gzip.doc.gz
+
+# WASI build (build-gzip-wasi.sh)
+/.tarball-version
+/build-wasip2/
