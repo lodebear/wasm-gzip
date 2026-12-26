@@ -2080,6 +2080,7 @@ treat_dir (int fd, char *dir)
 static void
 install_signal_handlers ()
 {
+#ifndef __wasi__ /* No signal reaches a guest, and libc has no sigaction.  */
   int nsigs = countof (handled_sig);
   struct sigaction act;
 
@@ -2102,6 +2103,7 @@ install_signal_handlers ()
           foreground = 1;
         sigaction (handled_sig[i], &act, NULL);
       }
+#endif
 }
 
 /* ========================================================================
