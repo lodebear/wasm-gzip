@@ -636,6 +636,15 @@ int main (int argc, char **argv)
 
     file_count = argc - optind;
 
+#ifdef __wasi__
+    /* The sandbox stops gzip as soon as the reader of its output is gone, as in
+       "gzip -v * 2>&1 | head -1", and then an incomplete output file stays.
+       Keep the messages in a buffer until all files are written.  */
+    static char message_buffer[1024 * 1024];
+    if (!to_stdout)
+      setvbuf (stderr, message_buffer, _IOFBF, sizeof message_buffer);
+#endif
+
 #if O_BINARY
 #else
     if (ascii && !quiet) {
